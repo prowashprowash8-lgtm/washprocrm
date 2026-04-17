@@ -1,0 +1,563 @@
+/* ===== CONTENEUR PRINCIPAL ===== */
+.container {
+  min-height: 100vh;
+  background: #071831;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* ===== WRAPPER CENTRÉ ===== */
+.wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* ===== BARRE SUPÉRIEURE ===== */
+.topBar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+/* ===== CARTE STAT MODERNE ===== */
+.statCard {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  min-height: auto;
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== CONTENU STAT ===== */
+.statContent {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statValue {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1e293b;
+  display: block;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* ===== CONTENEUR RECHERCHE ===== */
+.searchContainer {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* ===== BARRE DE RECHERCHE MODERNE ===== */
+.searchInput {
+  width: 100%;
+  padding: 10px 35px 10px 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: white;
+  box-sizing: border-box;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #2354ac;
+  box-shadow: 0 0 0 3px rgba(35, 84, 172, 0.1);
+}
+
+.searchInput::placeholder {
+  color: #9ca3af;
+}
+
+/* ===== BOUTON CLEAR ===== */
+.clearButton {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #e5e7eb;
+  border: none;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  color: #6b7280;
+  transition: all 0.2s ease;
+}
+
+.clearButton:hover {
+  background: #d1d5db;
+}
+
+/* ===== BOUTON AJOUTER DANS CARTE ===== */
+.addButtonInCard {
+  width: 100%;
+  background: #2354ac;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.addButtonInCard:hover {
+  background: #1e40af;
+  transform: translateY(-1px);
+}
+
+/* ===== CARTE MAP ===== */
+.mapContainer {
+  width: 100% !important;
+  height: 600px !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15) !important;
+  border: 4px solid white !important;
+  z-index: 1 !important;
+}
+
+/* ===== POPUP ===== */
+.popup {
+  text-align: center;
+}
+
+.popup strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #1f2937;
+  font-size: 15px;
+}
+
+.popup div {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 10px;
+}
+
+.detailButton {
+  background: #2354ac;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.detailButton:hover {
+  background: #1e40af;
+}
+
+/* ===== PANNEAU DÉTAILS ===== */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(4px);
+}
+
+.detailPanel {
+  background: white;
+  border-radius: 20px;
+  padding: 32px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.closeBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #6b7280;
+}
+
+.closeBtn:hover {
+  background: #e5e7eb;
+  transform: rotate(90deg);
+}
+
+.detailTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 24px;
+  padding-right: 40px;
+}
+
+.infoCard,
+.etatCard,
+.notesCard {
+  background: #f9fafb;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  color: #374151;
+  font-size: 15px;
+}
+
+.infoRow svg {
+  color: #2354ac;
+  flex-shrink: 0;
+}
+
+.etatCard label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #374151;
+  font-size: 14px;
+}
+
+.select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border 0.2s;
+  box-sizing: border-box;
+}
+
+.select:focus {
+  outline: none;
+  border-color: #2354ac;
+}
+
+.detailSectionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #111;
+}
+
+.notesHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.editBtn,
+.saveBtn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.editBtn {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.editBtn:hover {
+  background: #d1d5db;
+}
+
+.saveBtn {
+  background: #10b981;
+  color: white;
+  font-weight: 600;
+}
+
+.saveBtn:hover {
+  background: #059669;
+}
+
+.textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: #2354ac;
+}
+
+.notesContent {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.deleteBtn {
+  width: 100%;
+  padding: 12px;
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+
+.deleteBtn:hover {
+  background: #fecaca;
+}
+
+.loading {
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  font-size: 18px;
+  color: white;
+  font-weight: bold;
+}
+
+/* ===== FORMULAIRE D'ÉDITION ===== */
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formField label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border 0.2s;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #2354ac;
+}
+
+/* ===== RESPONSIVE MOBILE ===== */
+@media (max-width: 768px) {
+  .wrapper {
+    padding: 20px 15px;
+  }
+
+  .topBar {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .statCard {
+    padding: 15px;
+  }
+
+  .statValue {
+    font-size: 22px;
+  }
+
+  .statLabel {
+    font-size: 12px;
+  }
+
+  .searchInput {
+    padding: 10px 35px 10px 15px;
+    font-size: 14px;
+  }
+
+  .addButtonInCard {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .mapContainer {
+    height: 450px !important;
+    border-radius: 12px !important;
+    border: 2px solid white !important;
+  }
+
+  .detailPanel {
+    width: 95%;
+    padding: 20px;
+    max-height: 85vh;
+    border-radius: 16px;
+  }
+
+  .closeBtn {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .detailTitle {
+    font-size: 20px;
+    margin-bottom: 20px;
+    padding-right: 45px;
+  }
+
+  .infoCard,
+  .etatCard,
+  .notesCard {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .infoRow {
+    font-size: 14px;
+    gap: 10px;
+  }
+
+  .select {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .textarea {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .deleteBtn {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .loading {
+    height: 450px;
+    font-size: 16px;
+  }
+}
+
+/* ===== RESPONSIVE PETITS TÉLÉPHONES ===== */
+@media (max-width: 480px) {
+  .wrapper {
+    padding: 15px 10px;
+  }
+
+  .topBar {
+    gap: 12px;
+  }
+
+  .statCard {
+    padding: 12px;
+  }
+
+  .statValue {
+    font-size: 20px;
+  }
+
+  .statLabel {
+    font-size: 11px;
+  }
+
+  .mapContainer {
+    height: 400px !important;
+  }
+
+  .detailPanel {
+    width: 96%;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .detailTitle {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .infoCard,
+  .etatCard,
+  .notesCard {
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+}

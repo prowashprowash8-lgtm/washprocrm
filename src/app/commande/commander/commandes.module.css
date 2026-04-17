@@ -1,0 +1,870 @@
+.commandesContainer {
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --success-gradient: #4dd153d8;
+  --bg-dark: #071831;
+  --bg-light: #071831;
+  --bg-white: #071831;
+  --text-dark: #1f2937;
+  --text-muted: #6b7280;
+  --border-light: #e5e7eb;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.newCommandeContainer {
+  --primary-gradient: #6b7280;
+  --success-gradient: #4dd153d8;
+  --bg-dark: #071831;
+  --bg-light: #f5f7fa;
+  --bg-white: white;
+  --text-dark: #1f2937;
+  --text-muted: #6b7280;
+  --border-light: #e5e7eb;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.commandesContainer {
+  min-height: 100vh;
+  background:#071831;
+  padding: 2rem;
+}
+
+.commandesContent {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.newCommandeContainer {
+  min-height: 100vh;
+  background: #071831;
+  padding: 2rem 1rem;
+}
+
+.newCommandeContent {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header h1 {
+  margin: 0;
+  color: white;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.commandePageHeader {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.commandePageTitle {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: white;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btnNewCommande,
+.btnEmptyAction,
+.btnMarkReceived,
+.commandePageBtnSubmit {
+  background: var(--success-gradient);
+  color: white;
+  padding: 0.85rem 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.commandePageBtnAdd {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  background: #2354AC;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.commandePageBtnAdd:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btnNewCommande:hover,
+.btnEmptyAction:hover,
+.btnMarkReceived:hover:not(:disabled),
+.commandePageBtnSubmit:hover:not(:disabled) {
+  transform: translateY(-3px);
+}
+
+.btnMarkOrdered,
+.commandePageBtnCancel {
+  background: white;
+  color: var(--text-dark);
+  padding: 0.85rem 1.5rem;
+  border: 2px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.btnMarkOrdered:hover:not(:disabled),
+.commandePageBtnCancel:hover:not(:disabled) {
+  background: #f3f4f6;
+  transform: translateY(-2px);
+}
+
+.btnNewCommande,
+.btnEmptyAction,
+.commandePageBtnSubmit {
+  font-size: 1rem;
+  font-weight: 600;
+  background: white;
+  color: var(--text-dark);
+  padding: 0.85rem 1.5rem;
+  border: 2px solid var(--border-light);
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.loading {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: white;
+  font-size: 1.2rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.statCard {
+  background: var(--bg-white);
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.statCard:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.statCard.statCardActive {
+  background: var(--success-gradient);
+  color: white;
+  transform: translateY(-6px);
+}
+
+.statCard.statCardActive .statValue,
+.statCard.statCardActive .statLabel {
+  color: white;
+}
+
+.statIcon {
+  font-size: 2.5rem;
+  min-width: 60px;
+  text-align: center;
+}
+
+.statValue {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.statLabel {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 3.5rem 2rem;
+  background: var(--bg-white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.emptyIcon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+.emptyText {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #4b5563;
+  margin-bottom: 1.5rem;
+}
+
+.commandesList {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.commandeCard {
+  background: var(--bg-white);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.commandeCard:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.commandeCardHeader {
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-left: 5px solid #667eea;
+}
+
+.commandeCardHeader:hover {
+  background: #f9fafb;
+}
+
+.commandeInfoTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.commandeLaverie {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.commandeDate {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.commandeStatus {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.progressContainer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.progressBar {
+  flex: 1;
+  height: 8px;
+  background: var(--border-light);
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 150px;
+}
+
+.progressFill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.progressText {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4b5563;
+  min-width: 80px;
+  text-align: right;
+}
+
+.commandeCardContent {
+  padding: 1.5rem;
+  border-top: 2px solid #f3f4f6;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: slideDown 0.3s ease;
+}
+
+.articlesSection h4 {
+  margin: 0 0 1rem 0;
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.articlesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.articleItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  gap: 1rem;
+}
+
+.articleInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.articleName {
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+.articleQty {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.articleRecu {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.inputQty {
+  width: 60px;
+  padding: 0.5rem;
+  border: 2px solid var(--border-light);
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.inputQty:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.inputQty:disabled {
+  background: var(--border-light);
+}
+
+.labelRecu {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.infoBox {
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.infoLabel {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.infoValue {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.commandeActions {
+  display: flex;
+  gap: 1rem;
+}
+
+.btnMarkReceived,
+.btnMarkOrdered {
+  flex: 1;
+}
+
+.commandePageForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.commandePageCard {
+  background: var(--bg-white);
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  animation: slideUp 0.4s ease-out;
+}
+
+.commandePageCardHeader {
+  background: var(--primary-gradient);
+  color: white;
+  padding: 1.5rem;
+}
+
+.commandePageCardHeader h2 {
+  font-size: 1.1rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.commandePageCardBody {
+  padding: 1.5rem;
+}
+
+.commandePageInputGroup {
+  margin-bottom: 1.25rem;
+}
+
+.commandePageInputGroup:last-child {
+  margin-bottom: 0;
+}
+
+.commandePageLabel {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+.commandePageRequired {
+  color: #dc2626;
+}
+
+.commandePageSelect,
+.commandePageInput,
+.commandePageTextarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--border-light);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  font-family: inherit;
+  background: white;
+  box-sizing: border-box;
+}
+
+.commandePageSelect:focus,
+.commandePageInput:focus,
+.commandePageTextarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.commandePageSelect:disabled,
+.commandePageInput:disabled,
+.commandePageTextarea:disabled {
+  background: #f3f4f6;
+  opacity: 0.6;
+}
+
+.commandePageTextarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.commandeArticlesContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: -1.5rem -1.5rem 1.5rem -1.5rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, var(--bg-light) 0%, white 100%);
+}
+
+.commandeArticleRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--bg-white);
+  border-radius: 15px;
+  transition: all 0.3s;
+  border: 1px solid #e5e7eb;
+}
+
+.commandeArticleRow:hover {
+  border-color: #7c7c7c;
+}
+
+.commandeArticleNumber {
+  width: 45px;
+  height: 45px;
+  background: #2354AC;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.commandeArticleInputs {
+  flex: 1;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.commandeArticleInput {
+  flex: 1;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--border-light);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  font-family: inherit;
+  background: #f8f9fa;
+}
+
+.commandeArticleInput:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+}
+
+.commandeArticleQty {
+  width: 100px;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--border-light);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  text-align: center;
+  font-weight: 700;
+  transition: all 0.3s;
+  font-family: inherit;
+  background: #f8f9fa;
+}
+
+.commandeArticleQty:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+  background: white;
+}
+
+.commandeArticleBtnRemove {
+  width: 36px;
+  height: 36px;
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.commandeArticleBtnRemove:hover:not(:disabled) {
+  background: #fecaca;
+  transform: scale(1.15);
+}
+
+.commandeArticleBtnRemove:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.emptyArticles {
+  text-align: center;
+  padding: 2rem;
+  color: #999;
+}
+
+.commandePageActions {
+  display: flex;
+  gap: 1rem;
+}
+
+.commandePageBtnCancel,
+.commandePageBtnSubmit {
+  flex: 1;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.commandePageBtnCancel {
+  background: white;
+  color: var(--text-dark);
+  border: 2px solid var(--border-light);
+}
+
+.commandePageBtnCancel:hover:not(:disabled) {
+  background: #f3f4f6;
+  transform: translateY(-2px);
+}
+
+.commandePageBtnSubmit {
+  background: var(--success-gradient);
+  color: white;
+}
+
+.commandePageBtnSubmit:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .newCommandeContainer {
+    padding: 1rem;
+    overflow-x: hidden;
+  }
+
+  .newCommandeContent {
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .commandePageHeader {
+    margin-bottom: 1.5rem;
+  }
+
+  .commandePageTitle {
+    font-size: 1.8rem;
+  }
+
+  .commandePageForm {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .commandePageCard {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .commandePageCardBody {
+    padding: 1.25rem;
+    box-sizing: border-box;
+  }
+
+  .commandePageInputGroup {
+    margin-bottom: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .commandePageLabel {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .commandePageSelect,
+  .commandePageInput,
+  .commandePageTextarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.85rem 1rem;
+    box-sizing: border-box;
+    font-size: 16px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+
+  .commandePageInput[type="date"] {
+    position: relative;
+  }
+
+  .commandePageInput[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+  }
+
+  .commandePageTextarea {
+    min-height: 100px;
+  }
+
+  .commandeArticlesContainer {
+    margin: -1.25rem -1.25rem 1.25rem -1.25rem;
+    padding: 1.25rem;
+  }
+
+  .commandeArticleRow {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+  }
+
+  .commandeArticleInputs {
+    width: 100%;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .commandeArticleInput {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .commandeArticleQty {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .commandeArticleNumber {
+    align-self: flex-start;
+  }
+
+  .commandeArticleBtnRemove {
+    align-self: flex-end;
+  }
+
+  .commandePageActions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .commandePageBtnCancel,
+  .commandePageBtnSubmit {
+    width: 100%;
+    padding: 0.85rem 1.5rem;
+    box-sizing: border-box;
+  }
+
+  .btnNewCommande {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .commandePageBtnAdd {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .commandeInfoTop {
+    flex-direction: column;
+  }
+
+  .commandeStatus {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .progressContainer {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .articleItem {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .articleRecu {
+    width: 100%;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+}
