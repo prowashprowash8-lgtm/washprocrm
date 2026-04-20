@@ -17,9 +17,9 @@ L.Icon.Default.mergeOptions({
 interface Laverie {
   id: string | number;
   nom: string;
-  adresse: string;
-  code_postal: string;
-  ville: string;
+  adresse: string | null;
+  code_postal: string | null;
+  ville: string | null;
   latitude?: number;
   longitude?: number;
   photo_principale?: string;
@@ -41,26 +41,31 @@ export default function MapComponent() {
   }, []);
 
   const geocodeAddress = async (laverie: Laverie): Promise<{ latitude: number; longitude: number } | null> => {
-    const query = [laverie.adresse, `${laverie.code_postal ?? ''} ${laverie.ville ?? ''}`.trim(), 'France']
-      .filter(Boolean)
-      .join(', ');
+    const queries = [
+      [laverie.adresse, `${laverie.code_postal ?? ''} ${laverie.ville ?? ''}`.trim(), 'France']
+        .filter(Boolean)
+        .join(', '),
+      [laverie.nom, laverie.ville ?? '', 'France'].filter(Boolean).join(', '),
+      [laverie.nom, 'France'].filter(Boolean).join(', '),
+    ].filter((q) => q.trim().length > 0);
 
-    if (!query.trim()) return null;
-
-    try {
-      const response = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=fr&limit=1`
-      );
-      if (!response.ok) return null;
-      const data = await response.json();
-      if (!Array.isArray(data) || data.length === 0) return null;
-      const lat = Number.parseFloat(data[0].lat);
-      const lon = Number.parseFloat(data[0].lon);
-      if (Number.isNaN(lat) || Number.isNaN(lon)) return null;
-      return { latitude: lat, longitude: lon };
-    } catch {
-      return null;
+    for (const query of queries) {
+      try {
+        const response = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=fr&limit=1`
+        );
+        if (!response.ok) continue;
+        const data = await response.json();
+        if (!Array.isArray(data) || data.length === 0) continue;
+        const lat = Number.parseFloat(data[0].lat);
+        const lon = Number.parseFloat(data[0].lon);
+        if (Number.isNaN(lat) || Number.isNaN(lon)) continue;
+        return { latitude: lat, longitude: lon };
+      } catch {
+        // Essai suivant
+      }
     }
+    return null;
   };
 
   const loadLaveries = async () => {
@@ -137,13 +142,13 @@ export default function MapComponent() {
         </div>
         <div className={styles.statCard}>
           <p className={styles.statNumber}>
-            {new Set(laveries.map(l => l.code_postal.substring(0, 2))).size}
+            {new Set(laveries.map((l) => String(l.code_postal ?? '').slice(0, 2)).filter(Boolean)).size}
           </p>
           <p className={styles.statLabel}>Départements couverts</p>
         </div>
         <div className={styles.statCard}>
           <p className={styles.statNumber}>
-            {new Set(laveries.map(l => l.ville)).size}
+            {new Set(laveries.map((l) => String(l.ville ?? '').trim()).filter(Boolean)).size}
           </p>
           <p className={styles.statLabel}>Villes</p>
         </div>
@@ -179,8 +184,8 @@ export default function MapComponent() {
                     )}
                     <h3 className={styles.popupTitle}>{laverie.nom}</h3>
                     <p className={styles.popupAddress}>
-                      {laverie.adresse}<br />
-                      {laverie.code_postal} {laverie.ville}
+                      {laverie.adresse || 'Adresse à compléter'}<br />
+                      {String(laverie.code_postal ?? '').trim()} {String(laverie.ville ?? '').trim()}
                     </p>
                     <a 
                       href={`/laverie/${laverie.id}`}

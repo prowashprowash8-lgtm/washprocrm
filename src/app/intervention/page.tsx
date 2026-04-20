@@ -10,12 +10,14 @@ interface User {
   id: string;
   first_name: string;
   role: 'patron' | 'salarie';
+  email?: string;
+  is_active?: boolean;
 }
 
 interface Laverie {
   id: string;
   nom: string;
-  ville: string;
+  ville: string | null;
   code_postal: string;
 }
 
@@ -69,13 +71,23 @@ export default function CreerInterventionPage() {
         return;
       }
 
-      const { data: usersData } = await supabase
-        .from('users')
-        .select('*')
+      const { data: crmUsersData, error: crmUsersError } = await supabase
+        .from('crm_users')
+        .select('id, first_name, role, email, is_active')
+        .eq('is_active', true)
         .order('first_name', { ascending: true });
 
-      if (usersData) {
-        setUsers(usersData);
+      if (!crmUsersError && crmUsersData?.length) {
+        setUsers(crmUsersData as User[]);
+      } else {
+        const { data: usersData, error: usersError } = await supabase
+          .from('users')
+          .select('id, first_name, role, email')
+          .order('first_name', { ascending: true });
+        if (usersError) throw usersError;
+        if (usersData) {
+          setUsers(usersData as User[]);
+        }
       }
 
       const { data: laveriesData } = await supabase
@@ -87,6 +99,8 @@ export default function CreerInterventionPage() {
         setLaveries(laveriesData);
       }
     } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      alert(`Erreur chargement: ${message}`);
     } finally {
       setLoading(false);
     }
@@ -139,12 +153,11 @@ export default function CreerInterventionPage() {
         user_id: user.id,
         laverie_id: laverie.id,
         laverie_name: laverie.nom,
-        laverie_ville: laverie.ville,
+        laverie_ville: (laverie.ville || '').trim() || 'Ville à compléter',
         motif: formData.motif,
         description: formData.description,
         date: formData.date,
         statut: 'planifie' as const,
-        created_at: new Date().toISOString()
       };
 
       const { error } = await supabase
@@ -152,10 +165,13 @@ export default function CreerInterventionPage() {
         .insert([nouvelleIntervention]);
 
       if (error) {
+        alert(`Erreur création intervention: ${error.message}`);
         return;
       }
       router.push('/planning');
     } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      alert(`Erreur création intervention: ${message}`);
     } finally {
       setSubmitting(false);
     }
